@@ -1,6 +1,10 @@
 from langchain_groq import ChatGroq
 from dotenv import load_dotenv
 from pathlib import Path
+from youtube_transcript_api import YouTubeTranscriptApi, TranscriptsDisabled
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.vectorstores import FAISS
+from langchain_core.prompts import PromptTemplate
 
 load_dotenv()
 
@@ -11,4 +15,5 @@ load_dotenv(dotenv_path=script_dir / "env.env")
 model=ChatGroq(
     model="openai/gpt-oss-120b"
 )
+
 
