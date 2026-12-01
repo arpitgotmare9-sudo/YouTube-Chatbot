@@ -30,7 +30,7 @@ except TranscriptsDisabled :
     # If no transcript is available.
     print("No Caption is available for this video")
 
-# Spllitinh large text in chuncks for easy retrival
+# Splliting large text in chuncks for easy retrival
 
 splitter=RecursiveCharacterTextSplitter(chunk_size=1000,chunk_overlap=200)
 
@@ -50,7 +50,7 @@ vector_store.index_to_docstore_id
 # Retriver
 retriever = vector_store.as_retriever(search_type="similarity", search_kwargs={"k": 4})
 
-print(retriever.invoke('What is neural network'))
+#print(retriever.invoke('What is neural network'))
 
 # Prompt
 prompt = PromptTemplate(
@@ -65,3 +65,10 @@ prompt = PromptTemplate(
     input_variables = ['context', 'question']
 )
 
+# Fetched only the page content not the metadata or other stuff present in the document
+question="How many neurons are in the input layer?"
+docs_retrived=retriever.invoke(question)
+
+contex="/n/n".join(doc.page_content for doc in docs_retrived)
+
+print(contex)
