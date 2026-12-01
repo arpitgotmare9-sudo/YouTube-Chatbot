@@ -51,3 +51,17 @@ vector_store.index_to_docstore_id
 retriever = vector_store.as_retriever(search_type="similarity", search_kwargs={"k": 4})
 
 print(retriever.invoke('What is neural network'))
+
+# Prompt
+prompt = PromptTemplate(
+    template="""
+      You are a helpful assistant.
+      Answer ONLY from the provided transcript context.
+      If the context is insufficient, just say you don't know.
+
+      {context}
+      Question: {question}
+    """,
+    input_variables = ['context', 'question']
+)
+
