@@ -5,6 +5,7 @@ from youtube_transcript_api import YouTubeTranscriptApi, TranscriptsDisabled
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_core.prompts import PromptTemplate
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 load_dotenv()
 
@@ -36,3 +37,9 @@ splitter=RecursiveCharacterTextSplitter(chunk_size=1000,chunk_overlap=200)
 chunks=splitter.create_documents([transcript])
 
 print(f"Total no. of chunks: {len(chunks)}")
+
+# Embedding model
+embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+
+# Created the embeddings of the chuncks and stored it in the vector store
+vector_store = FAISS.from_documents(chunks, embeddings)
