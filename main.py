@@ -39,9 +39,7 @@ chunks=splitter.create_documents([transcript])
 print(f"Total no. of chunks: {len(chunks)}")
 
 # Embedding model
-embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
+embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
 # Created the embeddings of the chuncks and stored it in the vector store
 vector_store = FAISS.from_documents(chunks, embeddings)
-
-print(vector_store)
