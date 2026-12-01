@@ -71,4 +71,10 @@ docs_retrived=retriever.invoke(question)
 
 contex="/n/n".join(doc.page_content for doc in docs_retrived)
 
-print(contex)
+#print(contex)
+
+#Final prompt template that we use for the chatbot
+final_prompt=prompt.invoke({'context':contex,'question':question})
+
+
+
