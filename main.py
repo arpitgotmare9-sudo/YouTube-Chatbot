@@ -16,4 +16,16 @@ model=ChatGroq(
     model="openai/gpt-oss-120b"
 )
 
+# Load the transcript
+video_id="aircAruvnKk"
+try:
+    transcript_list=YouTubeTranscriptApi().fetch(video_id , languages=['en'])
+
+    # Make it into the plane text
+    transcript=" ".join(chunk.text for chunk in transcript_list)
+    print(transcript)
+
+except TranscriptsDisabled :
+    print("No Caption is available for this video")
+
 
