@@ -43,3 +43,8 @@ embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 
 # Created the embeddings of the chuncks and stored it in the vector store
 vector_store = FAISS.from_documents(chunks, embeddings)
+
+# Asigning the unique index id
+vector_store.index_to_docstore_id
+
+
