@@ -76,7 +76,9 @@ parser=StrOutputParser()
 
 chain= parellel_chain | prompt | model | parser
 
-result=chain.invoke('Can you summarize the video')
+text_input=input("Enter the querry")
+
+result=chain.invoke(text_input)
 
 print(result)
 
