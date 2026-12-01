@@ -43,3 +43,5 @@ embeddings = GoogleGenerativeAIEmbeddings(model="models/text-embedding-004")
 
 # Created the embeddings of the chuncks and stored it in the vector store
 vector_store = FAISS.from_documents(chunks, embeddings)
+
+print(vector_store)
