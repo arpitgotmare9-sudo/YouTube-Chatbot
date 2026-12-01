@@ -46,13 +46,9 @@ embeddings = GoogleGenerativeAIEmbeddings(model="models/gemini-embedding-001")
 # Created the embeddings of the chuncks and stored it in the vector store
 vector_store = FAISS.from_documents(chunks, embeddings)
 
-# Asigning the unique index id
-vector_store.index_to_docstore_id
-
 # Retriver
 retriever = vector_store.as_retriever(search_type="similarity", search_kwargs={"k": 4})
 
-#print(retriever.invoke('What is neural network'))
 
 # Prompt
 prompt = PromptTemplate(
@@ -68,7 +64,7 @@ prompt = PromptTemplate(
 )
 
 def format(retriever):
-    contex="/n/n".join(doc.page_content for doc in retriever)
+    contex="\n\n".join(doc.page_content for doc in retriever)
     return contex
 
 parellel_chain=RunnableParallel({
