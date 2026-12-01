@@ -21,11 +21,12 @@ video_id="aircAruvnKk"
 try:
     transcript_list=YouTubeTranscriptApi().fetch(video_id , languages=['en'])
 
-    # Make it into the plane text
+    # Merge it into the plane text
     transcript=" ".join(chunk.text for chunk in transcript_list)
     print(transcript)
 
 except TranscriptsDisabled :
+    # If no transcript is available.
     print("No Caption is available for this video")
 
 
