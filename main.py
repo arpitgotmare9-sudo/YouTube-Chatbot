@@ -67,6 +67,23 @@ prompt = PromptTemplate(
     input_variables = ['context', 'question']
 )
 
+def format(retriever):
+    contex="/n/n".join(doc.page_content for doc in retriever)
+    return contex
+
+parellel_chain=RunnableParallel({
+    'context' : retriever | RunnableLambda(format),
+    'question' : RunnablePassthrough()
+})
+
+parser=StrOutputParser()
+
+
+chain= parellel_chain | prompt | model | parser
+
+result=chain.invoke('Can you summarize the video')
+
+print(result)
 
 
 
