@@ -23,10 +23,16 @@ try:
 
     # Merge it into the plane text
     transcript=" ".join(chunk.text for chunk in transcript_list)
-    print(transcript)
+    #print(transcript)
 
 except TranscriptsDisabled :
     # If no transcript is available.
     print("No Caption is available for this video")
 
+# Spllitinh large text in chuncks for easy retrival
 
+splitter=RecursiveCharacterTextSplitter(chunk_size=1000,chunk_overlap=200)
+
+chunks=splitter.create_documents([transcript])
+
+print(f"Total no. of chunks: {len(chunks)}")
