@@ -6,6 +6,8 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
 from langchain_core.prompts import PromptTemplate
 from langchain_google_genai import GoogleGenerativeAIEmbeddings
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.runnables import RunnableLambda,RunnableParallel,RunnablePassthrough
 
 load_dotenv()
 
@@ -65,20 +67,8 @@ prompt = PromptTemplate(
     input_variables = ['context', 'question']
 )
 
-# Fetched only the page content not the metadata or other stuff present in the document
-question="How many neurons are in the input layer?"
-docs_retrived=retriever.invoke(question)
 
-contex="/n/n".join(doc.page_content for doc in docs_retrived)
 
-#print(contex)
-
-#Final prompt template that we use for the chatbot
-final_prompt=prompt.invoke({'context':contex,'question':question})
-
-result=model.invoke(final_prompt)
-
-print(result.content)
 
 
 
